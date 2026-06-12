@@ -1,0 +1,16 @@
+name: Stock Sync
+
+on:
+  schedule:
+    - cron: '0 3 * * *'    # 3am UTC daily — triggers Render to run sync
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render sync
+        run: |
+          echo "Triggering stock sync on Render (Frankfurt/EU IP)..."
+          curl -s "${{ secrets.RENDER_CRON_URL }}" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d)"
+          echo "Done - sync running on Render in background"

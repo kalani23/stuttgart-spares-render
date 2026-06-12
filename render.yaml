@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: stuttgart-spares-sync
+    runtime: python
+    region: frankfurt     # German IP — partworks.de works perfectly
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    envVars:
+      - key: SHOPIFY_TOKEN
+        sync: false       # set manually in Render dashboard
+    autoDeploy: true
